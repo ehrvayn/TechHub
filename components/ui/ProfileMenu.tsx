@@ -54,28 +54,29 @@ export default function ProfileMenu({
   }, [menuOpen]);
 
   return (
-    <div ref={menuRef} className="relative flex items-center gap-3">
+    <div ref={menuRef} className="relative flex min-w-0 items-center gap-3">
       {session.user.picture ? (
         <button
           type="button"
-          className="cursor-pointer"
+          className="min-w-0 cursor-pointer"
           onClick={() => setMenuOpen((prev) => !prev)}
         >
-          <div className="flex items-center gap-1.5">
+          <div className="flex min-w-0 items-center gap-1.5">
             <img
               src={session.user.picture}
               alt={session.user.name ?? "Account"}
               referrerPolicy="no-referrer"
-              className="h-7 w-7 rounded-full border border-zinc-700 object-cover transition-colors"
+              className="h-7 w-7 shrink-0 rounded-full border border-zinc-700 object-cover transition-colors"
             />
             <p
-              className={`text-sm ${isDarkMode ? "text-zinc-100" : "text-zinc-900"}`}
+              title={session.user.name ?? undefined}
+              className={`max-w-[10rem] truncate text-sm ${isDarkMode ? "text-zinc-100" : "text-zinc-900"}`}
             >
               {session.user.name?.split(" ")[0] ?? "Account"}
             </p>
             <ChevronDown
               size={16}
-              className={`transition-transform ${menuOpen ? "rotate-180" : ""} ${
+              className={`shrink-0 transition-transform ${menuOpen ? "rotate-180" : ""} ${
                 isDarkMode ? "text-zinc-100" : "text-zinc-900"
               }`}
             />

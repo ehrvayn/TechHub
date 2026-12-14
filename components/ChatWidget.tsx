@@ -39,7 +39,11 @@ function FormattedText({ content }: { content: string }) {
   );
 }
 
-export default function ChatWidget() {
+export default function ChatWidget({
+  isAuthenticated,
+}: {
+  isAuthenticated: boolean;
+}) {
   const { isDarkMode } = useDarkMode();
   const pathname = usePathname();
   const isAdmin = pathname.startsWith("/admin");
@@ -62,7 +66,7 @@ export default function ChatWidget() {
     }
   }, [messages, loading]);
 
-  if (isAdmin) {
+  if (isAdmin || !isAuthenticated) {
     return null;
   }
 
@@ -106,7 +110,7 @@ export default function ChatWidget() {
     <>
       {open && (
         <div
-          className={`fixed bottom-20 left-3 right-3 z-50 flex h-[calc(100vh-6rem)] max-h-[28rem] flex-col overflow-hidden rounded-[5px] border shadow-2xl transition-all sm:left-auto sm:right-4 sm:w-88 ${
+          className={`fixed bottom-20 left-3 right-3 z-50 flex h-[calc(100vh-6rem)] max-h-112 flex-col overflow-hidden rounded-[5px] border shadow-2xl transition-all sm:left-auto sm:right-4 sm:w-88 ${
             isDarkMode
               ? "border-zinc-800 bg-zinc-950 text-zinc-300"
               : "border-zinc-200 bg-white text-zinc-800"

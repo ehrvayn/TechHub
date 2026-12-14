@@ -122,7 +122,7 @@ export const removeCartItems = async (
 
     return {
       success: true,
-      message: "Items removed.",
+      message: "Items removed from cart!",
       deletedCount: result.rows.length,
     };
   } catch (error) {
