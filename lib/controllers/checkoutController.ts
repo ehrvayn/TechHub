@@ -22,7 +22,13 @@ export async function handleCheckout(request: Request) {
 
   try {
     const input = await request.json();
-    const result = await checkout({ ...input, userId });
+    const origin = (
+      request.headers.get("origin") ||
+      process.env.APP_BASE_URL ||
+      new URL(request.url).origin
+    ).replace(/\/+$/, "");
+
+    const result = await checkout({ ...input, userId, origin });
     return NextResponse.json(result);
   } catch (error) {
     console.error("Error occurred while processing checkout:", error);

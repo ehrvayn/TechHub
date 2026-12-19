@@ -60,56 +60,47 @@ function CheckoutClient() {
   const total = subtotal + shippingFee;
 
   const handlePlaceOrder = async () => {
+    if (placing) return;
+
     setPlacing(true);
     setErrorMessage(null);
 
-    const res = await fetch("/api/checkout", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        cartItemIds: itemIds,
-        shippingName,
-        shippingAddress,
-        shippingCity,
-        shippingPhone,
-        paymentMethod,
-      }),
-    });
-
-    const result = await res.json();
-
-    if (!result.success) {
-      setPlacing(false);
-      setErrorMessage(result.message || "Failed to create order.");
-      return;
-    }
-
-    if (paymentMethod === "gcash" || paymentMethod === "card") {
-      const paymongoRes = await fetch("/api/paymongo", {
+    try {
+      const res = await fetch("/api/checkout", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          items: items,
-          orderId: result.order.id,
+          cartItemIds: itemIds,
+          shippingName,
+          shippingAddress,
+          shippingCity,
+          shippingPhone,
+          paymentMethod,
         }),
       });
 
-      const paymongoResult = await paymongoRes.json();
-      setPlacing(false);
+      const result = await res.json().catch(() => null);
 
-      if (paymongoResult.success && paymongoResult.checkoutUrl) {
-        window.location.href = paymongoResult.checkoutUrl;
-        return;
-      } else {
-        setErrorMessage(
-          paymongoResult.message || "Failed to initialize payment gateway.",
-        );
+      if (!result?.success) {
+        setPlacing(false);
+        setErrorMessage(result?.message || "Failed to create order.");
         return;
       }
-    }
 
-    setPlacing(false);
-    router.push(`/orders/${result.order.id}`);
+      if (result.checkoutUrl) {
+        window.location.href = result.checkoutUrl;
+        return;
+      }
+
+      setPlacing(false);
+      router.push(`/orders/${result.order.id}`);
+    } catch (error) {
+      console.error("Failed to place order:", error);
+      setPlacing(false);
+      setErrorMessage(
+        "Network error. Please check your connection and try again.",
+      );
+    }
   };
 
   if (loading) {
