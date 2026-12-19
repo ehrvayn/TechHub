@@ -92,8 +92,10 @@ export function HeroBanner() {
                     src={img}
                     alt={`Product Showcase ${index + 1}`}
                     fill
+                    sizes="(min-width: 1024px) 50vw, 100vw"
                     className="object-contain drop-shadow-[0_25px_35px_rgba(0,0,0,0.8)]"
-                    priority={index === 0}
+                    loading="eager"
+                    fetchPriority={index === 0 ? "high" : "auto"}
                   />
                 </div>
               ))}
