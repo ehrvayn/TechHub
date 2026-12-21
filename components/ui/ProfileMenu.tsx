@@ -23,12 +23,14 @@ type ProfileSession = {
 
 type ProfileMenuProps = {
   session: ProfileSession;
+  name?: string | null;
   initials: string;
   role?: string;
 };
 
 export default function ProfileMenu({
   session,
+  name,
   initials,
   role,
 }: ProfileMenuProps) {
@@ -36,6 +38,7 @@ export default function ProfileMenu({
   const [supportOpen, setSupportOpen] = useState(false);
   const { isDarkMode, setIsDarkMode } = useDarkMode();
   const menuRef = useRef<HTMLDivElement>(null);
+  const displayName = name?.trim() || session.user.name?.trim() || "Account";
 
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
@@ -43,13 +46,20 @@ export default function ProfileMenu({
         setMenuOpen(false);
       }
     };
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setMenuOpen(false);
+      }
+    };
 
     if (menuOpen) {
       document.addEventListener("mousedown", handleClickOutside);
+      document.addEventListener("keydown", handleKeyDown);
     }
 
     return () => {
       document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("keydown", handleKeyDown);
     };
   }, [menuOpen]);
 
@@ -58,24 +68,28 @@ export default function ProfileMenu({
       {session.user.picture ? (
         <button
           type="button"
-          className="min-w-0 cursor-pointer"
+          aria-label={`Account menu for ${displayName}`}
+          aria-expanded={menuOpen}
+          aria-haspopup="true"
+          className="-my-2 min-w-0 cursor-pointer rounded-sm py-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400"
           onClick={() => setMenuOpen((prev) => !prev)}
         >
           <div className="flex min-w-0 items-center gap-1.5">
             <img
               src={session.user.picture}
-              alt={session.user.name ?? "Account"}
+              alt={displayName}
               referrerPolicy="no-referrer"
               className="h-7 w-7 shrink-0 rounded-full border border-zinc-700 object-cover transition-colors"
             />
             <p
-              title={session.user.name ?? undefined}
-              className={`max-w-[10rem] truncate text-sm ${isDarkMode ? "text-zinc-100" : "text-zinc-900"}`}
+              title={displayName}
+              className={`max-w-40 truncate text-sm ${isDarkMode ? "text-zinc-100" : "text-zinc-900"}`}
             >
-              {session.user.name?.split(" ")[0] ?? "Account"}
+              {displayName.split(" ")[0] || "Account"}
             </p>
             <ChevronDown
               size={16}
+              aria-hidden="true"
               className={`shrink-0 transition-transform ${menuOpen ? "rotate-180" : ""} ${
                 isDarkMode ? "text-zinc-100" : "text-zinc-900"
               }`}
@@ -86,19 +100,28 @@ export default function ProfileMenu({
         <button
           type="button"
           onClick={() => setMenuOpen((prev) => !prev)}
-          className={`flex h-7 w-7 cursor-pointer items-center justify-center rounded-full font-mono text-xs font-semibold ring-1 ${
-            isDarkMode
-              ? "bg-emerald-400/10 text-emerald-400 ring-emerald-400/30"
-              : "bg-emerald-500/10 text-emerald-600 ring-emerald-500/30"
-          }`}
+          title={displayName}
+          aria-label={`Account menu for ${displayName}`}
+          aria-expanded={menuOpen}
+          aria-haspopup="true"
+          className="-m-2 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400"
         >
-          {initials || "U"}
+          <span
+            aria-hidden="true"
+            className={`flex h-7 w-7 items-center justify-center rounded-full font-mono text-xs font-semibold ring-1 ${
+              isDarkMode
+                ? "bg-emerald-400/10 text-emerald-400 ring-emerald-400/30"
+                : "bg-emerald-500/10 text-emerald-600 ring-emerald-500/30"
+            }`}
+          >
+            {initials || "U"}
+          </span>
         </button>
       )}
 
       {menuOpen && (
         <div
-          className={`absolute right-0 top-10 z-50 w-44 rounded-sm border p-1.5 shadow-xl ${
+          className={`absolute right-0  top-10 z-50 w-44 rounded-sm border p-1.5 shadow-xl sm:top-12.5 ${
             isDarkMode
               ? "border-zinc-800 bg-zinc-900"
               : "border-zinc-200 bg-white"
@@ -110,7 +133,7 @@ export default function ProfileMenu({
               e.stopPropagation();
               setIsDarkMode((prev) => !prev);
             }}
-            className={`flex w-full cursor-pointer items-center justify-between gap-2 rounded-sm px-3 py-2 text-sm font-medium transition-colors ${
+            className={`flex w-full cursor-pointer items-center justify-between gap-2 rounded-sm px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-emerald-400 ${
               isDarkMode
                 ? "text-zinc-100 hover:bg-zinc-800"
                 : "text-zinc-800 hover:bg-zinc-100"
@@ -149,7 +172,7 @@ export default function ProfileMenu({
             <Link
               href="/admin"
               onClick={() => setMenuOpen(false)}
-              className={`flex w-full items-center gap-2 rounded-sm px-3 py-2 text-sm font-medium transition-colors ${
+              className={`flex w-full cursor-pointer items-center gap-2 rounded-sm px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-emerald-400 ${
                 isDarkMode
                   ? "text-zinc-100 hover:bg-zinc-800"
                   : "text-zinc-800 hover:bg-zinc-100"
@@ -166,7 +189,7 @@ export default function ProfileMenu({
           <Link
             href="/orders"
             onClick={() => setMenuOpen(false)}
-            className={`flex w-full items-center gap-2 rounded-sm px-3 py-2 text-sm font-medium transition-colors ${
+            className={`flex w-full cursor-pointer items-center gap-2 rounded-sm px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-emerald-400 ${
               isDarkMode
                 ? "text-zinc-100 hover:bg-zinc-800"
                 : "text-zinc-800 hover:bg-zinc-100"
@@ -185,7 +208,7 @@ export default function ProfileMenu({
               setSupportOpen(true);
               setMenuOpen(false);
             }}
-            className={`flex w-full cursor-pointer items-center gap-2 rounded-sm px-3 py-2 text-sm font-medium transition-colors ${
+            className={`flex w-full cursor-pointer items-center gap-2 rounded-sm px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-emerald-400 ${
               isDarkMode
                 ? "text-zinc-100 hover:bg-zinc-800"
                 : "text-zinc-800 hover:bg-zinc-100"

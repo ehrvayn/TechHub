@@ -14,12 +14,19 @@ export default function CartIconWithBadge({
   const { count, itemAdded } = useCartCount();
 
   return (
-    <Link href="/cart" className="relative">
+    <Link
+      href="/cart"
+      aria-label={
+        count > 0 ? `Cart, ${count} ${count === 1 ? "item" : "items"}` : "Cart"
+      }
+      className="relative -m-3 flex h-11 w-11 items-center justify-center rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400"
+    >
       <FaShoppingCart
         size={20}
+        aria-hidden="true"
         className={`cursor-pointer transition-transform ${
           itemAdded
-            ? "scale-150 text-emerald-400 border rounded-full p-1 border-emerald-400 animate-ping"
+            ? "scale-150 text-emerald-400 border rounded-full p-1 border-emerald-400 motion-safe:animate-ping"
             : ""
         } ${
           activeCart
@@ -31,7 +38,8 @@ export default function CartIconWithBadge({
       />
       {count > 0 && (
         <span
-          className={`absolute -right-1.5 -top-2 flex h-4 w-4 items-center justify-center rounded-full bg-emerald-400 px-1 text-[10px] font-bold text-white`}
+          aria-hidden="true"
+          className="absolute right-1.5 top-1 flex h-4 w-4 items-center justify-center rounded-full bg-emerald-400 px-1 text-[10px] font-bold text-white"
         >
           {count > 99 ? "99+" : count}
         </span>

@@ -32,7 +32,7 @@ export default function SearchBar() {
   return (
     <form
       onSubmit={handleSearch}
-      className="order-3 relative mx-0 flex basis-full items-center sm:order-none sm:mx-4 sm:max-w-md sm:flex-1 sm:basis-auto"
+      className="relative mx-0 flex w-full min-w-0 items-center sm:ml-4 sm:mr-0 sm:w-72 sm:max-w-md lg:w-96"
     >
       <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
         <Search

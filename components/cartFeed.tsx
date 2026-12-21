@@ -6,6 +6,9 @@ import CartItemCard from "@/components/ui/cartItemCard";
 import { useRouter } from "next/navigation";
 import { useCartCount } from "@/context/CartCountContext";
 import { useDarkMode } from "@/context/DarkModeContext";
+import Link from "next/link";
+import { RiArrowLeftLine} from "react-icons/ri";
+import { FaShoppingCart } from "react-icons/fa";
 
 type CartItem = {
   id: number;
@@ -123,6 +126,34 @@ function CartClient() {
 
   return (
     <div>
+
+       <div className="mb-6 justify-between flex items-center gap-2">
+          <div className="flex items-center sm:gap-2">
+            <Link
+              href="/"
+              aria-label="Back to home"
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[5px] text-zinc-900 hover:bg-zinc-200 focus-visible:outline-2 focus-visible:outline-emerald-400 dark:text-[#F2F0EB] dark:hover:bg-zinc-800"
+            >
+              <RiArrowLeftLine size={20} />
+            </Link>
+
+            <h1 className="font-mono flex items-center gap-2 text-2xl uppercase tracking-widest text-zinc-900 dark:text-[#F2F0EB]">
+              Cart
+              <FaShoppingCart
+                size={24}
+                aria-hidden="true"
+                className="shrink-0 text-zinc-900 dark:text-[#F2F0EB]"
+              />
+            </h1>
+          </div>
+
+          <h1
+            aria-hidden="true"
+            className="font-mono  text-2xl uppercase tracking-widest text-zinc-900 dark:text-[#F2F0EB]"
+          >
+            ITEMS{`(${items.length})`}
+          </h1>
+        </div>
       <div
         className={`mb-4 flex flex-wrap items-center justify-between gap-2 rounded-sm border px-3 py-3 sm:px-4 ${
           isDarkMode
@@ -142,7 +173,7 @@ function CartClient() {
               isDarkMode ? "text-zinc-400" : "text-zinc-600"
             }`}
           >
-            Select All ({items.length} {items.length === 1 ? "item" : "items"})
+            Select All
           </span>
         </label>
 
