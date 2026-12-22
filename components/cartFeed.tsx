@@ -7,8 +7,10 @@ import { useRouter } from "next/navigation";
 import { useCartCount } from "@/context/CartCountContext";
 import { useDarkMode } from "@/context/DarkModeContext";
 import Link from "next/link";
-import { RiArrowLeftLine} from "react-icons/ri";
+import { RiArrowLeftLine } from "react-icons/ri";
 import { FaShoppingCart } from "react-icons/fa";
+import EmptyCart from "@/components/ui/EmptyCart";
+import { usePathname } from "next/navigation";
 
 type CartItem = {
   id: number;
@@ -28,6 +30,8 @@ function CartClient() {
   const [selectedIds, setSelectedIds] = useState<Set<number>>(new Set());
   const router = useRouter();
   const { refreshCount } = useCartCount();
+  const [isExit, setIsExit] = useState(loading);
+  const pathname = usePathname();
 
   const fetchCart = async () => {
     const res = await fetch("/api/cart");
@@ -100,8 +104,16 @@ function CartClient() {
 
   if (loading) {
     return (
-      <div className="flex justify-center py-16">
-        <Loader2 size={20} className="animate-spin text-zinc-500" />
+      <div
+        role="status"
+        aria-live="polite"
+        className="flex min-h-[60vh] flex-col items-center justify-center gap-4"
+      >
+        <div className="h-12 w-12 border-4 border-t-transparent border-emerald-500 rounded-full animate-spin" />
+
+        <p className="font-mono text-sm sm:text-base uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
+          Loading My Purchases...
+        </p>
       </div>
     );
   }
@@ -109,7 +121,7 @@ function CartClient() {
   if (items.length === 0) {
     return (
       <div className="flex flex-col items-center gap-1 py-16 text-center">
-        <p className="font-mono text-sm text-zinc-500">Your cart is empty.</p>
+        <EmptyCart loading={isExit} setLoading={setIsExit} />
       </div>
     );
   }
@@ -126,34 +138,33 @@ function CartClient() {
 
   return (
     <div>
-
-       <div className="mb-6 justify-between flex items-center gap-2">
-          <div className="flex items-center sm:gap-2">
-            <Link
-              href="/"
-              aria-label="Back to home"
-              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[5px] text-zinc-900 hover:bg-zinc-200 focus-visible:outline-2 focus-visible:outline-emerald-400 dark:text-[#F2F0EB] dark:hover:bg-zinc-800"
-            >
-              <RiArrowLeftLine size={20} />
-            </Link>
-
-            <h1 className="font-mono flex items-center gap-2 text-2xl uppercase tracking-widest text-zinc-900 dark:text-[#F2F0EB]">
-              Cart
-              <FaShoppingCart
-                size={24}
-                aria-hidden="true"
-                className="shrink-0 text-zinc-900 dark:text-[#F2F0EB]"
-              />
-            </h1>
-          </div>
-
-          <h1
-            aria-hidden="true"
-            className="font-mono  text-2xl uppercase tracking-widest text-zinc-900 dark:text-[#F2F0EB]"
+      <div className="mb-6 justify-between flex items-center gap-2">
+        <div className="flex items-center sm:gap-2">
+          <Link
+            href="/"
+            aria-label="Back to home"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[5px] text-zinc-900 hover:bg-zinc-200 focus-visible:outline-2 focus-visible:outline-emerald-400 dark:text-[#F2F0EB] dark:hover:bg-zinc-800"
           >
-            ITEMS{`(${items.length})`}
+            <RiArrowLeftLine size={20} />
+          </Link>
+
+          <h1 className="font-mono flex items-center gap-2 text-2xl uppercase tracking-widest text-zinc-900 dark:text-[#F2F0EB]">
+            Cart
+            <FaShoppingCart
+              size={24}
+              aria-hidden="true"
+              className="shrink-0 text-zinc-900 dark:text-[#F2F0EB]"
+            />
           </h1>
         </div>
+
+        <h1
+          aria-hidden="true"
+          className="font-mono  text-2xl uppercase tracking-widest text-zinc-900 dark:text-[#F2F0EB]"
+        >
+          ITEMS{`(${items.length})`}
+        </h1>
+      </div>
       <div
         className={`mb-4 flex flex-wrap items-center justify-between gap-2 rounded-sm border px-3 py-3 sm:px-4 ${
           isDarkMode

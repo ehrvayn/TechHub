@@ -50,7 +50,7 @@ function AddToCartButton({ productId, stock }: AddToCartButtonProps) {
     return (
       <button
         disabled
-        className={`w-full cursor-not-allowed rounded-sm border py-2 font-mono text-xs uppercase tracking-wide ${
+        className={`w-full cursor-not-allowed rounded-sm border py-1.5 font-mono text-[10px] uppercase tracking-wide sm:py-2 sm:text-xs ${
           isDarkMode
             ? "border-zinc-800 text-zinc-600 bg-zinc-900/50"
             : "border-zinc-200 text-zinc-400 bg-zinc-100"
@@ -65,7 +65,7 @@ function AddToCartButton({ productId, stock }: AddToCartButtonProps) {
     <button
       onClick={handleAdd}
       disabled={status === "loading"}
-      className={`flex w-full items-center cursor-pointer justify-center gap-1.5 rounded-sm border py-2 font-mono text-xs uppercase tracking-wide transition-colors disabled:opacity-60 ${
+      className={`flex w-full items-center cursor-pointer justify-center gap-1 rounded-sm border py-1.5 font-mono text-[10px] uppercase tracking-wide transition-colors disabled:opacity-60 sm:gap-1.5 sm:py-2 sm:text-xs ${
         isDarkMode
           ? "border-emerald-400/80 bg-emerald-400/60 text-zinc-100 hover:bg-emerald-400/30 hover:border-emerald-400/40"
           : "border-emerald-600 bg-emerald-500 text-white hover:bg-emerald-600 hover:border-emerald-600"

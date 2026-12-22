@@ -6,6 +6,7 @@ import ChatWidget from "@/components/ChatWidget";
 import { NotificationProvider } from "@/context/NotificationContext";
 import { DarkModeProvider } from "@/context/DarkModeContext";
 import { auth0 } from "@/lib/auth/auth0";
+import { PathnameProvider } from "@/context/PathnameContext";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -38,7 +39,7 @@ export default async function RootLayout({
         <DarkModeProvider>
           <NotificationProvider>
             <CartCountProvider>
-              {children}
+              <PathnameProvider>{children}</PathnameProvider>
               <ChatWidget isAuthenticated={Boolean(session)} />
             </CartCountProvider>
           </NotificationProvider>

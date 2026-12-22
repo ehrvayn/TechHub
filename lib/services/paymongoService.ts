@@ -91,7 +91,7 @@ export const createCheckoutSession = async (
       const detail = data?.errors?.[0]?.detail;
       return {
         success: false,
-        message: detail || "Failed to initialize payment gateway.",
+        message: "Failed to initialize payment gateway, Try other payment methods.",
       };
     }
 

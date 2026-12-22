@@ -101,7 +101,7 @@ function ProductCard({
             </div>
           )}
           <span
-            className={`absolute left-2 top-2 rounded-sm border px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wider ${
+            className={`absolute left-1.5 top-1.5 rounded-sm border px-1 py-0.5 font-mono text-[9px] uppercase tracking-wider sm:left-2 sm:top-2 sm:px-1.5 sm:text-[10px] ${
               isDarkMode
                 ? "border-zinc-700 bg-zinc-900/90 text-zinc-400"
                 : "border-zinc-300 bg-white/90 text-zinc-600"
@@ -112,22 +112,22 @@ function ProductCard({
         </div>
 
         <div
-          className={`border-t p-3 ${
+          className={`border-t p-2 sm:p-3 ${
             isDarkMode ? "border-zinc-800" : "border-zinc-200"
           }`}
         >
           <h3
-            className={`text-sm font-medium leading-snug ${
+            className={`text-xs font-medium leading-snug sm:text-sm ${
               isDarkMode ? "text-zinc-100" : "text-zinc-900"
             }`}
           >
             {name}
           </h3>
 
-          <div className="mt-1 flex items-center gap-1.5">
-            <StarRating rating={avgRating} size={11} />
+          <div className="mt-1 flex flex-wrap items-center gap-x-1 gap-y-0.5 sm:gap-1.5">
+            <StarRating rating={avgRating} size={10} />
             <span
-              className={`font-mono text-[10px] ${
+              className={`font-mono text-[9px] sm:text-[10px] ${
                 isDarkMode ? "text-zinc-600" : "text-zinc-400"
               }`}
             >
@@ -137,7 +137,7 @@ function ProductCard({
               |
             </span>
             <span
-              className={`font-mono text-[10px] ${
+              className={`font-mono text-[9px] sm:text-[10px] ${
                 isDarkMode ? "text-zinc-500" : "text-zinc-500"
               }`}
             >
@@ -145,9 +145,9 @@ function ProductCard({
             </span>
           </div>
 
-          <div className="mt-2 flex items-end justify-between">
+          <div className="mt-2 flex flex-wrap items-end justify-between gap-1">
             <span
-              className={`font-mono text-lg font-semibold ${
+              className={`font-mono text-sm font-semibold sm:text-lg ${
                 isDarkMode ? "text-zinc-50" : "text-zinc-900"
               }`}
             >
@@ -156,7 +156,7 @@ function ProductCard({
             <StockIndicator stock={stock} isDarkMode={isDarkMode} />
           </div>
 
-          <div className="mt-3" onClick={(e) => e.stopPropagation()}>
+          <div className="mt-2 sm:mt-3" onClick={(e) => e.stopPropagation()}>
             <AddToCartButton productId={productId} stock={stock} />
           </div>
         </div>

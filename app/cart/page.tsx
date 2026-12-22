@@ -1,6 +1,5 @@
 import { auth0 } from "@/lib/auth/auth0";
 import { redirect } from "next/navigation";
-
 import CartClient from "@/components/cartFeed";
 
 
@@ -14,8 +13,6 @@ export default async function CartPage() {
   return (
     <div className="flex min-h-screen flex-col bg-zinc-100 dark:bg-zinc-950">
       <main className="mx-auto w-full max-w-7xl flex-1 px-3 py-5 sm:px-8 sm:py-10">
-       
-
         <div className="mx-auto w-full max-w-3xl">
           <CartClient />
         </div>

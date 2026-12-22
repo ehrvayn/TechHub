@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import Image from "next/image";
-import { Loader2, ShieldCheck, MapPin, Truck, AlertCircle } from "lucide-react";
+import { Loader2, ShieldCheck, MapPin, Truck, AlertCircle, X } from "lucide-react";
 import { useDarkMode } from "@/context/DarkModeContext";
 
 type CartItem = {
@@ -126,7 +126,26 @@ function CheckoutClient() {
           }`}
         >
           <AlertCircle size={16} className="shrink-0" />
-          <span>{errorMessage}</span>
+          <span className="flex-1">{errorMessage}</span>
+          <button
+            type="button"
+            onClick={() => {
+              setErrorMessage(null);
+              if (paymentStatus) {
+                const params = new URLSearchParams(searchParams.toString());
+                params.delete("payment");
+                const query = params.toString();
+                router.replace(
+                  query ? `/checkout?${query}` : "/checkout",
+                  { scroll: false },
+                );
+              }
+            }}
+            aria-label="Dismiss error"
+            className="flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-sm transition-colors hover:bg-red-500/10"
+          >
+            <X size={15} />
+          </button>
         </div>
       )}
 

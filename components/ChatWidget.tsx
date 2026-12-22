@@ -47,6 +47,7 @@ export default function ChatWidget({
   const { isDarkMode } = useDarkMode();
   const pathname = usePathname();
   const isAdmin = pathname.startsWith("/admin");
+  const allowedPaths = ["/"];
 
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState<Message[]>([
@@ -234,7 +235,7 @@ export default function ChatWidget({
         </div>
       )}
 
-      {pathname !== "/onboarding" && pathname !== "/checkout" && (
+      {allowedPaths.includes(pathname) && (
         <button
           onClick={() => setOpen((prev) => !prev)}
           aria-label={open ? "Close chat" : "Open chat"}

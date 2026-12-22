@@ -44,7 +44,7 @@ const Navbar = async ({
     .toUpperCase();
 
   return (
-    <div className="w-full sm:pb-5 bg-zinc-950 sticky top-0 z-50">
+    <div className="w-full sm:pb-5 bg-zinc-100 dark:bg-zinc-950 sticky top-0 z-50">
       <header className=" sm:mx-auto sm:w-full sm:max-w-350 sm:px-4 sm:pt-3 sm:pointer-events-none">
         <nav
           aria-label="Main"

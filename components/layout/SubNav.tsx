@@ -57,7 +57,7 @@ export default function SubNav({
 
   return (
     <div
-      className={`flex flex-col gap-4 font-mono text-xs lg:sticky lg:top-20 lg:max-h-[calc(100vh-6rem)] lg:overflow-y-auto lg:pr-2 scrollbar-thin ${
+      className={`flex flex-col gap-4 font-mono text-xs lg:sticky lg:top-[88px] lg:max-h-[calc(100vh-104px)] lg:overflow-y-auto lg:pr-2 scrollbar-thin ${
         isDarkMode ? "text-zinc-400" : "text-zinc-600"
       }`}
     >
