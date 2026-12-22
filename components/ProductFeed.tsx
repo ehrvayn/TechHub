@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useState, useMemo } from "react";
+import { useEffect, useState, useMemo, useRef } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import Fuse from "fuse.js";
 import ProductCard from "./ui/ProductCard";
-import { Loader2, X } from "lucide-react";
+import ProductCardSkeleton from "./ui/ProductCardSkeleton";
+import { X } from "lucide-react";
 import SubNav from "./layout/SubNav";
 import { useDarkMode } from "@/context/DarkModeContext";
 
@@ -33,6 +34,16 @@ export default function ProductFeed() {
   const [activeQuickLink, setActiveQuickLink] = useState<string | null>(null);
   const [sortBy, setSortBy] = useState("featured");
   const [loading, setLoading] = useState(true);
+  const [searching, setSearching] = useState(false);
+  const prevSearchRef = useRef(searchQuery);
+
+  useEffect(() => {
+    if (prevSearchRef.current === searchQuery) return;
+    prevSearchRef.current = searchQuery;
+    setSearching(true);
+    const timer = setTimeout(() => setSearching(false), 500);
+    return () => clearTimeout(timer);
+  }, [searchQuery]);
 
   useEffect(() => {
     async function fetchProducts() {
@@ -114,7 +125,7 @@ export default function ProductFeed() {
       <div className="flex-1 space-y-4">
         {searchQuery && (
           <div
-            className={`flex items-center justify-between rounded-md border px-3.5 py-2 font-mono text-xs ${
+            className={`flex animate-fade-in items-center justify-between rounded-md border px-3.5 py-2 font-mono text-xs ${
               isDarkMode
                 ? "border-zinc-800 bg-zinc-900/60 text-zinc-300"
                 : "border-zinc-200 bg-zinc-50 text-zinc-700"
@@ -134,9 +145,19 @@ export default function ProductFeed() {
           </div>
         )}
 
-        {loading ? (
-          <div className="flex justify-center py-20">
-            <Loader2 size={24} className="animate-spin text-zinc-500" />
+        {loading || searching ? (
+          <div role="status" aria-live="polite">
+            <span className="sr-only">
+              {searching ? "Searching products..." : "Loading products..."}
+            </span>
+            <div
+              aria-hidden="true"
+              className="grid grid-cols-2 gap-2 sm:gap-4 xl:grid-cols-3"
+            >
+              {Array.from({ length: 8 }).map((_, index) => (
+                <ProductCardSkeleton key={index} />
+              ))}
+            </div>
           </div>
         ) : displayedProducts.length === 0 ? (
           <div className="flex flex-col items-center justify-center gap-1 py-16 text-center">
@@ -148,7 +169,7 @@ export default function ProductFeed() {
           </div>
         ) : (
           <div className="grid grid-cols-2 gap-2 sm:gap-4 xl:grid-cols-3">
-            {displayedProducts.map((product) => (
+            {displayedProducts.map((product, index) => (
               <ProductCard
                 key={product.id}
                 productId={product.id}
@@ -161,6 +182,7 @@ export default function ProductFeed() {
                 avgRating={Number(product.avg_rating) || 0}
                 reviewCount={Number(product.review_count) || 0}
                 totalSold={Number(product.total_sold)}
+                index={index}
               />
             ))}
           </div>

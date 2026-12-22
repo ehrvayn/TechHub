@@ -44,7 +44,7 @@ export function HeroBanner() {
         }`}
       >
         <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
-          <div className="space-y-4 text-center sm:text-left lg:col-span-6">
+          <div className="animate-fade-up space-y-4 text-center sm:text-left lg:col-span-6">
             <span className="font-mono text-[11px] font-semibold uppercase tracking-widest text-emerald-400">
               Featured Products
             </span>
@@ -75,7 +75,10 @@ export function HeroBanner() {
             </div>
           </div>
 
-          <div className="relative flex flex-col items-center justify-center lg:col-span-6">
+          <div
+            style={{ animationDelay: "80ms" }}
+            className="animate-fade-in relative flex flex-col items-center justify-center lg:col-span-6"
+          >
             <div className="absolute h-64 w-64 rounded-full bg-emerald-500/10 blur-3xl pointer-events-none" />
 
             <div className="relative h-56 w-full shrink-0 sm:h-96">

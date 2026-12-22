@@ -87,7 +87,7 @@ const Navbar = async ({
           <div className={`contents sm:shrink-0 ${floatingSurface}`}>
             <div className="order-5 flex shrink-0 items-center gap-6 sm:order-0">
               <CartIconWithBadge activeCart={activeCart} />
-              <NotificationMenu userId={currentUser?.id} />
+              {currentUser && <NotificationMenu userId={currentUser?.id} />}
             </div>
 
             <div

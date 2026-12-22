@@ -1,8 +1,8 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useTransition } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Search } from "lucide-react";
+import { Search, Loader2 } from "lucide-react";
 import { useDarkMode } from "@/context/DarkModeContext";
 
 export default function SearchBar() {
@@ -11,6 +11,7 @@ export default function SearchBar() {
   const searchParams = useSearchParams();
   const initialQuery = searchParams.get("search") || "";
   const [query, setQuery] = useState(initialQuery);
+  const [isPending, startTransition] = useTransition();
 
   useEffect(() => {
     setQuery(searchParams.get("search") || "");
@@ -26,7 +27,9 @@ export default function SearchBar() {
       params.delete("search");
     }
 
-    router.push(`/?${params.toString()}`);
+    startTransition(() => {
+      router.push(`/?${params.toString()}`);
+    });
   };
 
   return (
@@ -35,10 +38,19 @@ export default function SearchBar() {
       className="relative mx-0 flex w-full min-w-0 items-center sm:ml-4 sm:mr-0 sm:w-72 sm:max-w-md lg:w-96"
     >
       <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
-        <Search
-          size={16}
-          className={isDarkMode ? "text-zinc-500" : "text-zinc-400"}
-        />
+        {isPending ? (
+          <Loader2
+            size={16}
+            className={`animate-spin ${
+              isDarkMode ? "text-emerald-400" : "text-emerald-600"
+            }`}
+          />
+        ) : (
+          <Search
+            size={16}
+            className={isDarkMode ? "text-zinc-500" : "text-zinc-400"}
+          />
+        )}
       </div>
       <input
         type="text"

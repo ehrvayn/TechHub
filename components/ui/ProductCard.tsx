@@ -18,6 +18,7 @@ type ProductCardProps = {
   altText: string | null;
   avgRating?: number;
   reviewCount?: number;
+  index?: number;
 };
 
 function StockIndicator({
@@ -62,6 +63,7 @@ function ProductCard({
   altText,
   avgRating = 0,
   reviewCount = 0,
+  index = 0,
 }: ProductCardProps) {
   const { isDarkMode } = useDarkMode();
   const [detailsOpen, setDetailsOpen] = useState(false);
@@ -70,14 +72,15 @@ function ProductCard({
     <>
       <div
         onClick={() => setDetailsOpen(true)}
-        className={`group relative cursor-pointer overflow-hidden rounded-sm border transition-colors ${
+        style={{ animationDelay: `${Math.min(index * 45, 450)}ms` }}
+        className={`group relative cursor-pointer overflow-hidden rounded-sm border transition-all duration-300 animate-fade-up hover:-translate-y-0.5 ${
           isDarkMode
             ? "border-zinc-800 bg-zinc-900 hover:border-zinc-700"
             : "border-zinc-200 bg-white hover:border-zinc-300"
         }`}
       >
         <div
-          className={`relative aspect-square ${
+          className={`relative aspect-square overflow-hidden ${
             isDarkMode ? "bg-zinc-950" : "bg-zinc-100"
           }`}
         >
@@ -87,7 +90,7 @@ function ProductCard({
               alt={altText ?? name}
               fill
               sizes="1"
-              className="object-contain"
+              className="object-contain transition-transform duration-500 ease-out group-hover:scale-105"
             />
           ) : (
             <div className="flex h-full w-full items-center justify-center">
